@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nothing More Than Need</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#appMain">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">NM</div>
+        <div>
+          <div class="brand-name">Nothing More</div>
+          <div class="brand-sub">Need-based grocery app</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-route="home">Home</button>
+        <button class="nav-item" data-route="calculator">Need Calculator</button>
+        <button class="nav-item" data-route="products">Products</button>
+        <button class="nav-item" data-route="offers">Offers</button>
+        <button class="nav-item" data-route="cart">Cart</button>
+        <button class="nav-item" data-route="account">Login / Signup</button>
+      </nav>
+
+      <div class="sidebar-offer">
+        <span class="offer-badge">LIVE OFFER</span>
+        <h3>Flat 20% off</h3>
+        <p>On your first order above ₹499 with code <strong>NEED20</strong>.</p>
+      </div>
+    </aside>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <div>
+          <div class="page-kicker">Smart minimal delivery</div>
+          <h1 class="page-title" id="pageTitle">Home</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">◐</button>
+          <button class="cart-pill" id="cartNavBtn">Cart <span id="cartCount">0</span></button>
+        </div>
+      </header>
+
+      <main id="appMain" class="main-content">
+        <section class="view active" id="view-home">
+          <div class="hero-banner">
+            <div class="hero-copy">
+              <span class="hero-label">Fresh groceries. Smart quantities.</span>
+              <h2>Buy only what your home actually needs.</h2>
+              <p>
+                NOTHING MORE THAN NEED is a modern grocery platform that calculates your real requirement,
+                reduces waste, and delivers smaller, smarter quantities.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-btn route-btn" data-route="calculator">Start calculator</button>
+                <button class="secondary-btn route-btn" data-route="offers">See offers</button>
+              </div>
+            </div>
+            <div class="hero-panel">
+              <div class="mini-stat-card">
+                <span>Potential saving</span>
+                <strong id="homeSaving">Up to ₹180 / order</strong>
+              </div>
+              <div class="mini-stat-card warm">
+                <span>Waste avoided</span>
+                <strong id="homeWaste">Around 1.2 kg / week</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card vibrant green">
+              <h3>Need Calculator</h3>
+              <p>Enter family size, food habits, and delivery cycle to get the right quantity.</p>
+              <button class="link-btn route-btn" data-route="calculator">Open calculator</button>
+            </article>
+            <article class="feature-card vibrant yellow">
+              <h3>Smaller Packs</h3>
+              <p>Choose groceries, food items, and household products in compact useful packs.</p>
+              <button class="link-btn route-btn" data-route="products">Browse products</button>
+            </article>
+            <article class="feature-card vibrant blue">
+              <h3>Exclusive Discounts</h3>
+              <p>Unlock first-order deals, card offers, and combo savings without bulk pressure.</p>
+              <button class="link-btn route-btn" data-route="offers">View deals</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-calculator">
+          <div class="panel large-panel">
+            <div class="panel-header split">
+              <div>
+                <div class="panel-kicker">Step-by-step planner</div>
+                <h2>Need Calculator</h2>
+              </div>
+              <div class="stepper-row">
+                <button class="step-chip active" data-step="1">1 Household</button>
+                <button class="step-chip" data-step="2">2 Food habits</button>
+                <button class="step-chip" data-step="3">3 Delivery</button>
+                <button class="step-chip" data-step="4">4 Results</button>
+              </div>
+            </div>
+
+            <form id="needForm" class="wizard-form">
+              <div class="wizard-step active" data-step="1">
+                <div class="form-grid two-col">
+                  <label><span>Household size</span><input type="number" id="householdSize" min="1" value="3"></label>
+                  <label><span>Children</span><input type="number" id="children" min="0" value="1"></label>
+                  <label><span>Adults</span><input type="number" id="adults" min="0" value="2"></label>
+                  <label><span>Seniors</span><input type="number" id="seniors" min="0" value="0"></label>
+                </div>
+              </div>
+
+              <div class="wizard-step" data-step="2">
+                <div class="form-grid two-col">
+                  <label>
+                    <span>Meals cooked per week</span>
+                    <select id="mealsPerWeek">
+                      <option value="7">7 meals</option>
+                      <option value="14" selected>14 meals</option>
+                      <option value="21">21 meals</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Diet type</span>
+                    <select id="dietPreference">
+                      <option value="veg">Vegetarian</option>
+                      <option value="mixed" selected>Mixed</option>
+                      <option value="non-veg">Non-vegetarian</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="wizard-step" data-step="3">
+                <div class="form-grid two-col">
+                  <label>
+                    <span>Storage capacity</span>
+                    <select id="storageCapacity">
+                      <option value="small">Small</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="large">Large</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Delivery frequency</span>
+                    <select id="deliveryFrequency">
+                      <option value="daily">Daily</option>
+                      <option value="3-days" selected>Every 3 days</option>
+                      <option value="weekly">Weekly</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="wizard-step" data-step="4">
+                <div class="result-strip" id="resultStrip">Fill your details and calculate your need.</div>
+                <div class="table-card">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Item</th>
+                        <th>Recommended</th>
+                        <th>Duration</th>
+                      </tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <button type="button" class="secondary-btn" id="prevStepBtn">Previous</button>
+                <button type="button" class="primary-btn" id="nextStepBtn">Next</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="view-products">
+          <div class="panel large-panel">
+            <div class="panel-header split">
+              <div>
+                <div class="panel-kicker">Shop by category</div>
+                <h2>Products</h2>
+              </div>
+              <div class="big-tabs">
+                <button class="big-tab active" data-category="groceries">Groceries</button>
+                <button class="big-tab" data-category="food">Food Items</button>
+                <button class="big-tab" data-category="household">Household</button>
+              </div>
+            </div>
+            <div id="productGrid" class="product-grid enhanced"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-offers">
+          <div class="offers-grid">
+            <article class="offer-card emerald">
+              <span class="offer-chip">FIRST ORDER</span>
+              <h2>20% off up to ₹150</h2>
+              <p>Use code <strong>NEED20</strong> on your first order above ₹499.</p>
+            </article>
+            <article class="offer-card gold">
+              <span class="offer-chip">CARD DISCOUNT</span>
+              <h2>10% instant discount</h2>
+              <p>On select credit and debit cards. Maximum discount ₹100.</p>
+            </article>
+            <article class="offer-card blueish">
+              <span class="offer-chip">SMALL BASKET BONUS</span>
+              <h2>Free delivery on smart orders</h2>
+              <p>Free delivery when your need-based basket is above ₹299.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-cart">
+          <div class="cart-layout">
+            <div class="panel large-panel">
+              <div class="panel-header">
+                <div class="panel-kicker">Review your basket</div>
+                <h2>Cart</h2>
+              </div>
+              <ul id="cartList" class="cart-list"></ul>
+            </div>
+            <aside class="panel order-summary">
+              <div class="panel-kicker">Order summary</div>
+              <h3>Total bill</h3>
+              <div class="summary-line"><span>Items total</span><strong id="summarySubtotal">₹0</strong></div>
+              <div class="summary-line discount"><span>Offer discount</span><strong id="summaryDiscount">- ₹0</strong></div>
+              <div class="summary-line"><span>Delivery</span><strong id="summaryDelivery">₹0</strong></div>
+              <div class="summary-total"><span>To pay</span><strong id="summaryTotal">₹0</strong></div>
+              <button class="primary-btn full-width route-btn" data-route="account">Proceed to login</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-account">
+          <div class="auth-layout">
+            <div class="auth-card active" id="loginCard">
+              <div class="panel-kicker">Welcome back</div>
+              <h2>Login</h2>
+              <form id="loginForm" class="auth-form">
+                <label><span>Email</span><input type="email" id="loginEmail" placeholder="you@example.com" required></label>
+                <label><span>Password</span><input type="password" id="loginPassword" placeholder="Enter password" required></label>
+                <button type="submit" class="primary-btn full-width">Login</button>
+              </form>
+              <p class="switch-auth">New here? <button class="inline-switch" id="showSignupBtn">Create an account</button></p>
+            </div>
+
+            <div class="auth-card" id="signupCard">
+              <div class="panel-kicker">Create account</div>
+              <h2>Signup</h2>
+              <form id="signupForm" class="auth-form">
+                <label><span>Full name</span><input type="text" id="signupName" placeholder="Your name" required></label>
+                <label><span>Email</span><input type="email" id="signupEmail" placeholder="you@example.com" required></label>
+                <label><span>Password</span><input type="password" id="signupPassword" placeholder="Create password" required></label>
+                <button type="submit" class="primary-btn full-width">Signup</button>
+              </form>
+              <p class="switch-auth">Already have an account? <button class="inline-switch" id="showLoginBtn">Login</button></p>
+            </div>
+          </div>
+          <p class="status-text" id="authStatus"></p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
